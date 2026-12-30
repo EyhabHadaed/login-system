@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}إنشاء حساب{% endblock %}
+{% block content %}
+<h1>إنشاء حساب</h1>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">اسم المستخدم</label>
+    <input id="username" name="username" autocomplete="username" minlength="3" maxlength="30" value="{{ request.form.username }}" required>
+    <label for="password">كلمة السر (8 أحرف على الأقل)</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="confirm">تأكيد كلمة السر</label>
+    <input id="confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required>
+    <button type="submit">إنشاء الحساب</button>
+</form>
+<p class="switch">عندك حساب؟ <a href="{{ url_for('login') }}">سجّل دخولك</a></p>
+{% endblock %}

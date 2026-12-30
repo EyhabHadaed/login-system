@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}تسجيل الدخول{% endblock %}
+{% block content %}
+<h1>تسجيل الدخول</h1>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">اسم المستخدم</label>
+    <input id="username" name="username" autocomplete="username" value="{{ request.form.username }}" required>
+    <label for="password">كلمة السر</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">دخول</button>
+</form>
+<p class="switch">ليس عندك حساب؟ <a href="{{ url_for('register') }}">أنشئ حسابا</a></p>
+{% endblock %}
